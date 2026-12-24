@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="796" viewBox="0 0 1060 796" role="img" aria-labelledby="title desc">
+<title id="title">I²C 配線案　XIAO ESP32C3</title>
+<desc id="desc">TSD20、MPU6050、DPS310、AS5600、追加マイコンを 400 kHz の同一バスに接続する。 黒丸または色付きの丸が接続点。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Meiryo, Yu Gothic, Noto Sans JP, sans-serif" fill="#152f49">
+<text x="26" y="49" fill="#152f49" font-size="32" font-weight="700" text-anchor="start">I²C 配線案</text>
+<text x="237" y="47" fill="#405975" font-size="18" font-weight="700" text-anchor="start">共有バス　400 kHz ・ 7 ビットアドレス</text>
+<text x="1034" y="45" fill="#a35004" font-size="16" font-weight="700" text-anchor="end">設計案　動作未確認</text>
+<path d="M26 69 H1034" fill="none" stroke="#c6d3df" stroke-width="1.5"/>
+<rect x="28" y="94" width="402" height="124" fill="#f0f5fb" stroke="#91abc4" stroke-width="1.7" rx="8"/>
+<text x="48" y="127" fill="#152f49" font-size="22" font-weight="700" text-anchor="start">XIAO ESP32C3</text>
+<text x="411" y="126" fill="#405975" font-size="15" font-weight="400" text-anchor="end">ホスト</text>
+<path d="M44 142 H414" fill="none" stroke="#c6d3df" stroke-width="1.3"/>
+<text x="1022" y="275" fill="#b52d42" font-size="16" font-weight="700" text-anchor="start">3V3</text>
+<path d="M48 270 H1014" fill="none" stroke="#b52d42" stroke-width="2.5"/>
+<text x="1022" y="330" fill="#414d5a" font-size="16" font-weight="700" text-anchor="start">GND</text>
+<path d="M79 325 H1014" fill="none" stroke="#414d5a" stroke-width="2.5"/>
+<text x="1022" y="379" fill="#00786f" font-size="16" font-weight="700" text-anchor="start">SDA</text>
+<path d="M79 374 H1014" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<text x="1022" y="426" fill="#225dc1" font-size="16" font-weight="700" text-anchor="start">SCL</text>
+<path d="M79 421 H1014" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<text x="80" y="170" fill="#b52d42" font-size="17" font-weight="700" text-anchor="middle">3V3</text>
+<text x="80" y="197" fill="#405975" font-size="14" font-weight="400" text-anchor="middle">電源</text>
+<path d="M80 218 V270" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M80 218 V270" fill="none" stroke="#b52d42" stroke-width="2.5"/>
+<circle cx="80" cy="270" r="4.5" fill="#b52d42"/>
+<circle cx="80" cy="218" r="4.5" fill="#b52d42"/>
+<text x="178" y="170" fill="#414d5a" font-size="17" font-weight="700" text-anchor="middle">GND</text>
+<text x="178" y="197" fill="#405975" font-size="14" font-weight="400" text-anchor="middle">共通</text>
+<path d="M178 218 V325" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M178 218 V325" fill="none" stroke="#414d5a" stroke-width="2.5"/>
+<circle cx="178" cy="325" r="4.5" fill="#414d5a"/>
+<circle cx="178" cy="218" r="4.5" fill="#414d5a"/>
+<text x="277" y="170" fill="#00786f" font-size="17" font-weight="700" text-anchor="middle">D4</text>
+<text x="277" y="197" fill="#405975" font-size="14" font-weight="400" text-anchor="middle">GPIO6</text>
+<path d="M277 218 V374" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M277 218 V374" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<circle cx="277" cy="374" r="4.5" fill="#00786f"/>
+<circle cx="277" cy="218" r="4.5" fill="#00786f"/>
+<text x="376" y="170" fill="#225dc1" font-size="17" font-weight="700" text-anchor="middle">D5</text>
+<text x="376" y="197" fill="#405975" font-size="14" font-weight="400" text-anchor="middle">GPIO7</text>
+<path d="M376 218 V421" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M376 218 V421" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<circle cx="376" cy="421" r="4.5" fill="#225dc1"/>
+<circle cx="376" cy="218" r="4.5" fill="#225dc1"/>
+<text x="480" y="125" fill="#152f49" font-size="19" font-weight="700" text-anchor="start">SDA と SCL をそれぞれ 3.3 V にプルアップ</text>
+<text x="480" y="160" fill="#405975" font-size="16" font-weight="400" text-anchor="start">各モジュールの実装済み抵抗を含めて合成抵抗を確認する。</text>
+<text x="480" y="190" fill="#405975" font-size="16" font-weight="400" text-anchor="start">配線容量と 400 kHz 時の立ち上がり時間から抵抗値を選定する。</text>
+<path d="M694 270 V374" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M694 270 V374" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<rect x="688" y="282" width="12" height="26" fill="#ffffff" stroke="#00786f" stroke-width="1.7" rx="0"/>
+<circle cx="694" cy="270" r="4.5" fill="#b52d42"/>
+<circle cx="694" cy="374" r="4.5" fill="#00786f"/>
+<text x="694" y="250" fill="#00786f" font-size="16" font-weight="700" text-anchor="middle">R1  SDA</text>
+<path d="M900 270 V421" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M900 270 V421" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<rect x="894" y="282" width="12" height="26" fill="#ffffff" stroke="#225dc1" stroke-width="1.7" rx="0"/>
+<circle cx="900" cy="270" r="4.5" fill="#b52d42"/>
+<circle cx="900" cy="421" r="4.5" fill="#225dc1"/>
+<text x="900" y="250" fill="#225dc1" font-size="16" font-weight="700" text-anchor="middle">R2  SCL</text>
+<rect x="26" y="479" width="192" height="186" fill="#f8fafc" stroke="#91abc4" stroke-width="1.7" rx="8"/>
+<path d="M53 270 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M53 270 V479" fill="none" stroke="#b52d42" stroke-width="2.5"/>
+<circle cx="53" cy="270" r="4.5" fill="#b52d42"/>
+<circle cx="53" cy="479" r="4.5" fill="#b52d42"/>
+<text x="53" y="507" fill="#b52d42" font-size="14" font-weight="700" text-anchor="middle">3V3</text>
+<text x="53" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle">2 番</text>
+<path d="M99 325 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M99 325 V479" fill="none" stroke="#414d5a" stroke-width="2.5"/>
+<circle cx="99" cy="325" r="4.5" fill="#414d5a"/>
+<circle cx="99" cy="479" r="4.5" fill="#414d5a"/>
+<text x="99" y="507" fill="#414d5a" font-size="14" font-weight="700" text-anchor="middle">GND</text>
+<text x="99" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle">6 番</text>
+<path d="M145 374 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M145 374 V479" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<circle cx="145" cy="374" r="4.5" fill="#00786f"/>
+<circle cx="145" cy="479" r="4.5" fill="#00786f"/>
+<text x="145" y="507" fill="#00786f" font-size="14" font-weight="700" text-anchor="middle">SDA</text>
+<text x="145" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle">4 番</text>
+<path d="M191 421 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M191 421 V479" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<circle cx="191" cy="421" r="4.5" fill="#225dc1"/>
+<circle cx="191" cy="479" r="4.5" fill="#225dc1"/>
+<text x="191" y="507" fill="#225dc1" font-size="14" font-weight="700" text-anchor="middle">SCL</text>
+<text x="191" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle">3 番</text>
+<path d="M38 542 h168" fill="none" stroke="#c6d3df" stroke-width="1.3"/>
+<text x="122" y="574" fill="#152f49" font-size="20" font-weight="700" text-anchor="middle">TSD20</text>
+<text x="122" y="607" fill="#225dc1" font-size="18" font-weight="700" text-anchor="middle">0x52</text>
+<text x="122" y="641" fill="#405975" font-size="15" font-weight="700" text-anchor="middle">I²C モード</text>
+<rect x="230" y="479" width="192" height="186" fill="#f8fafc" stroke="#91abc4" stroke-width="1.7" rx="8"/>
+<path d="M257 270 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M257 270 V479" fill="none" stroke="#b52d42" stroke-width="2.5"/>
+<circle cx="257" cy="270" r="4.5" fill="#b52d42"/>
+<circle cx="257" cy="479" r="4.5" fill="#b52d42"/>
+<text x="257" y="507" fill="#b52d42" font-size="14" font-weight="700" text-anchor="middle">3V3</text>
+<text x="257" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M303 325 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M303 325 V479" fill="none" stroke="#414d5a" stroke-width="2.5"/>
+<circle cx="303" cy="325" r="4.5" fill="#414d5a"/>
+<circle cx="303" cy="479" r="4.5" fill="#414d5a"/>
+<text x="303" y="507" fill="#414d5a" font-size="14" font-weight="700" text-anchor="middle">GND</text>
+<text x="303" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M349 374 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M349 374 V479" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<circle cx="349" cy="374" r="4.5" fill="#00786f"/>
+<circle cx="349" cy="479" r="4.5" fill="#00786f"/>
+<text x="349" y="507" fill="#00786f" font-size="14" font-weight="700" text-anchor="middle">SDA</text>
+<text x="349" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M395 421 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M395 421 V479" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<circle cx="395" cy="421" r="4.5" fill="#225dc1"/>
+<circle cx="395" cy="479" r="4.5" fill="#225dc1"/>
+<text x="395" y="507" fill="#225dc1" font-size="14" font-weight="700" text-anchor="middle">SCL</text>
+<text x="395" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M242 542 h168" fill="none" stroke="#c6d3df" stroke-width="1.3"/>
+<text x="326" y="574" fill="#152f49" font-size="20" font-weight="700" text-anchor="middle">MPU6050</text>
+<text x="326" y="607" fill="#225dc1" font-size="18" font-weight="700" text-anchor="middle">0x68</text>
+<text x="326" y="641" fill="#405975" font-size="15" font-weight="700" text-anchor="middle">AD0 → GND</text>
+<rect x="434" y="479" width="192" height="186" fill="#f8fafc" stroke="#91abc4" stroke-width="1.7" rx="8"/>
+<path d="M461 270 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M461 270 V479" fill="none" stroke="#b52d42" stroke-width="2.5"/>
+<circle cx="461" cy="270" r="4.5" fill="#b52d42"/>
+<circle cx="461" cy="479" r="4.5" fill="#b52d42"/>
+<text x="461" y="507" fill="#b52d42" font-size="14" font-weight="700" text-anchor="middle">3V3</text>
+<text x="461" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M507 325 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M507 325 V479" fill="none" stroke="#414d5a" stroke-width="2.5"/>
+<circle cx="507" cy="325" r="4.5" fill="#414d5a"/>
+<circle cx="507" cy="479" r="4.5" fill="#414d5a"/>
+<text x="507" y="507" fill="#414d5a" font-size="14" font-weight="700" text-anchor="middle">GND</text>
+<text x="507" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M553 374 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M553 374 V479" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<circle cx="553" cy="374" r="4.5" fill="#00786f"/>
+<circle cx="553" cy="479" r="4.5" fill="#00786f"/>
+<text x="553" y="507" fill="#00786f" font-size="14" font-weight="700" text-anchor="middle">SDA</text>
+<text x="553" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M599 421 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M599 421 V479" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<circle cx="599" cy="421" r="4.5" fill="#225dc1"/>
+<circle cx="599" cy="479" r="4.5" fill="#225dc1"/>
+<text x="599" y="507" fill="#225dc1" font-size="14" font-weight="700" text-anchor="middle">SCL</text>
+<text x="599" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M446 542 h168" fill="none" stroke="#c6d3df" stroke-width="1.3"/>
+<text x="530" y="574" fill="#152f49" font-size="20" font-weight="700" text-anchor="middle">DPS310</text>
+<text x="530" y="607" fill="#225dc1" font-size="18" font-weight="700" text-anchor="middle">0x77</text>
+<text x="530" y="641" fill="#405975" font-size="15" font-weight="700" text-anchor="middle">SDO・CSB → 3V3</text>
+<rect x="638" y="479" width="192" height="186" fill="#f8fafc" stroke="#91abc4" stroke-width="1.7" rx="8"/>
+<path d="M665 270 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M665 270 V479" fill="none" stroke="#b52d42" stroke-width="2.5"/>
+<circle cx="665" cy="270" r="4.5" fill="#b52d42"/>
+<circle cx="665" cy="479" r="4.5" fill="#b52d42"/>
+<text x="665" y="507" fill="#b52d42" font-size="14" font-weight="700" text-anchor="middle">3V3</text>
+<text x="665" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M711 325 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M711 325 V479" fill="none" stroke="#414d5a" stroke-width="2.5"/>
+<circle cx="711" cy="325" r="4.5" fill="#414d5a"/>
+<circle cx="711" cy="479" r="4.5" fill="#414d5a"/>
+<text x="711" y="507" fill="#414d5a" font-size="14" font-weight="700" text-anchor="middle">GND</text>
+<text x="711" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M757 374 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M757 374 V479" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<circle cx="757" cy="374" r="4.5" fill="#00786f"/>
+<circle cx="757" cy="479" r="4.5" fill="#00786f"/>
+<text x="757" y="507" fill="#00786f" font-size="14" font-weight="700" text-anchor="middle">SDA</text>
+<text x="757" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M803 421 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M803 421 V479" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<circle cx="803" cy="421" r="4.5" fill="#225dc1"/>
+<circle cx="803" cy="479" r="4.5" fill="#225dc1"/>
+<text x="803" y="507" fill="#225dc1" font-size="14" font-weight="700" text-anchor="middle">SCL</text>
+<text x="803" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M650 542 h168" fill="none" stroke="#c6d3df" stroke-width="1.3"/>
+<text x="734" y="574" fill="#152f49" font-size="20" font-weight="700" text-anchor="middle">AS5600</text>
+<text x="734" y="607" fill="#225dc1" font-size="18" font-weight="700" text-anchor="middle">0x36</text>
+<text x="734" y="641" fill="#405975" font-size="15" font-weight="700" text-anchor="middle">角度センサー</text>
+<rect x="842" y="479" width="192" height="186" fill="#fafbfd" stroke="#91abc4" stroke-width="1.7" rx="8" stroke-dasharray="8 5"/>
+<text x="869" y="507" fill="#405975" font-size="13" font-weight="700" text-anchor="middle">別給電</text>
+<path d="M915 325 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M915 325 V479" fill="none" stroke="#414d5a" stroke-width="2.5"/>
+<circle cx="915" cy="325" r="4.5" fill="#414d5a"/>
+<circle cx="915" cy="479" r="4.5" fill="#414d5a"/>
+<text x="915" y="507" fill="#414d5a" font-size="14" font-weight="700" text-anchor="middle">GND</text>
+<text x="915" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M961 374 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M961 374 V479" fill="none" stroke="#00786f" stroke-width="2.5"/>
+<circle cx="961" cy="374" r="4.5" fill="#00786f"/>
+<circle cx="961" cy="479" r="4.5" fill="#00786f"/>
+<text x="961" y="507" fill="#00786f" font-size="14" font-weight="700" text-anchor="middle">SDA</text>
+<text x="961" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M1007 421 V479" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M1007 421 V479" fill="none" stroke="#225dc1" stroke-width="2.5"/>
+<circle cx="1007" cy="421" r="4.5" fill="#225dc1"/>
+<circle cx="1007" cy="479" r="4.5" fill="#225dc1"/>
+<text x="1007" y="507" fill="#225dc1" font-size="14" font-weight="700" text-anchor="middle">SCL</text>
+<text x="1007" y="530" fill="#405975" font-size="13" font-weight="400" text-anchor="middle"></text>
+<path d="M854 542 h168" fill="none" stroke="#c6d3df" stroke-width="1.3"/>
+<text x="938" y="574" fill="#152f49" font-size="20" font-weight="700" text-anchor="middle">別マイコン</text>
+<text x="938" y="607" fill="#225dc1" font-size="18" font-weight="700" text-anchor="middle">0x42（仮）</text>
+<text x="938" y="641" fill="#405975" font-size="15" font-weight="700" text-anchor="middle">任意・ターゲット</text>
+<text x="27" y="710" fill="#152f49" font-size="17" font-weight="700" text-anchor="start">GND は全機器で共通とする。別給電のマイコンとは 3V3 電源同士を接続しない。</text>
+<text x="27" y="747" fill="#405975" font-size="16" font-weight="400" text-anchor="start">アドレスはバス上で重複させない。別マイコンを追加する場合はアドレスを調整する。</text>
+<circle cx="33" cy="777" r="4.5" fill="#152f49"/>
+<text x="48" y="782" fill="#405975" font-size="14" font-weight="400" text-anchor="start">丸印は接続点。丸印のない交差は接続しない。</text>
+<text x="1031" y="782" fill="#405975" font-size="14" font-weight="400" text-anchor="end">センサー試作機 2027   /   01</text>
+</g>
+</svg>

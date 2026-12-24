@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>SDログ 波形ビューア</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+  <h1>SDログ <span>波形ビューア</span></h1>
+  <input id="file" type="file" hidden>
+  <button id="open">ログを開く</button><button id="demo">デモ</button>
+  <strong id="source"></strong>
+  <button id="settings">表示設定</button><button id="help">使い方</button><button id="full">全画面</button>
+</header>
+<div id="error" role="alert" hidden></div>
+<section id="welcome">
+  <div>
+    <svg viewBox="0 0 160 64" aria-hidden="true"><path d="M0 32h160M80 0v64" stroke="#404040"/><path d="M2 32h30l10-14 16 35 16-48 16 54 16-38 14 11h38" stroke="#58cdfd" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/></svg>
+    <h2>SDカードのログをここにドロップ</h2>
+    <p>ファイルはこの端末で処理する。インターネット接続は不要。</p>
+    <button id="pick">ファイルを選択</button> <button id="try">模擬データで試す</button>
+  </div>
+</section>
+<main hidden>
+  <aside>
+    <div class="line"><h2>信号</h2><button id="all">全選択</button><button id="solo">先頭のみ</button></div>
+    <div id="channels"></div>
+    <section id="distance">
+      <div class="line"><b>TSD20</b><small>表示区間</small><button id="judge" aria-pressed="false">除外候補</button></div>
+      <div class="stat">全読取 <output id="rate"></output></div>
+      <div class="stat">20 m除外 <output id="below"></output></div>
+      <div class="stat">有効率 <output id="valid"></output></div>
+    </section>
+    <section class="export">
+      <div class="line"><select id="range" aria-label="CSV出力区間"><option value="window">表示区間</option><option value="all">全期間</option></select><button id="save">CSV保存</button></div>
+      <small>チェックした信号を出力</small>
+    </section>
+  </aside>
+  <section id="scope">
+    <div class="line controls">
+      <button id="back" aria-label="前の区間">◀</button>
+      <button id="next" aria-label="次の区間">▶</button>
+      <button id="zoomOut" aria-label="時間軸を縮小">−</button>
+      <button id="zoomIn" aria-label="時間軸を拡大">＋</button>
+      <button data-width=".5">0.5 秒</button><button data-width="2">2 秒</button><button data-width="10">10 秒</button><button data-width="30">30 秒</button><button data-width="0">全期間</button>
+      <output id="interval"></output>
+    </div>
+    <div class="line scroll"><label for="pan">表示位置</label><input type="range" id="pan" min="0" max="10000" value="0"><output id="cursor"></output></div>
+    <div id="rows"></div>
+    <footer class="line"><span id="info"></span><span id="utc"></span><span>ドラッグで移動 ／ ホイールで拡大・縮小</span></footer>
+  </section>
+</main>
+<template id="tile">
+  <figure>
+    <div class="line heading">
+      <b></b><output></output>
+      <select aria-label="縦軸"><option value="auto">自動</option><option value="full" selected>全範囲</option><option value="fixed">固定</option></select>
+      <button>最大化</button>
+    </div>
+    <div class="bounds" hidden>縦軸 <input type="number" aria-label="下限" step="any"> ～ <input type="number" aria-label="上限" step="any"></div>
+    <div class="plot"><canvas></canvas><i hidden></i></div>
+    <div class="candidates" hidden><small>除外候補</small><canvas></canvas></div>
+  </figure>
+</template>
+<dialog id="preferences">
+  <form method="dialog" class="line"><h2>表示設定</h2><button>閉じる</button></form>
+  <label>UI倍率 <output id="sizeText"></output><input type="range" id="size" min="75" max="150" step="5" value="100"></label>
+  <label>点の直径 <output id="dotText"></output><input type="range" id="dot" min=".5" max="8" step=".5" value="2"></label>
+  <button id="reset">初期値に戻す</button>
+</dialog>
+<dialog id="guide">
+  <form method="dialog" class="line"><h2>波形の見方</h2><button>閉じる</button></form>
+  <p>横軸は起動からの秒数。波形をクリックすると共通カーソルが移動し、各信号で最も近いサンプルの値を表示する。Escで最大化を解除できる。</p>
+  <p>縦軸の全範囲は数値を持つすべての点を含む。自動は上下2%を除いて軸を調整する。軸外の点は上下端、読取失敗は赤い帯で示す。</p>
+  <p>TSD20の全読取は20,000 mmや範囲外コード50,000を含む。20 m除外は20,000だけを除く。Hzは表示区間の読取数を区間の秒数で割った平均。有効率は全読取のうち正常応答で50～19,999 mmの割合。</p>
+  <p>「除外候補」で上限・無効値と基準から500 mmを超えた急変を下段に表示する。実際の移動も候補になり得る。元データとCSV出力にはすべての点が残る。</p>
+  <a href="OFL.txt">Klee One ライセンス</a>
+</dialog>
+<script src="log.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
