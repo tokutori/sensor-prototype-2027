@@ -49,6 +49,16 @@ test('USB-only CSV keeps measurement time, sequence and range codes', () => {
     [5000000000,7,20000],[5000005000,8,50000],[5000010000,9,null]]);
 });
 
+test('firmware USB transcript ignores diagnostics but rejects corrupt samples and restarts', () => {
+  const capture = '[boot] S27 Measured, USB only.\n[sd] created LOG00001.S27\n' +
+    'seq,time_us,raw_mm,status\n0,1500000,3500,0\n[status] sd=true Hz=[200, 10]\n' +
+    '[latest] [3500, 1]\n1,1505000,20000,0\n[stop] SD closed.\n';
+  const d = parse(Buffer.from(capture));
+  assert.deepEqual(d.channels[0].samples.map(s=>s.raw),[3500,20000]);
+  assert.throws(()=>parse(Buffer.from(capture + '2,broken,0,2')));
+  assert.throws(()=>parse(Buffer.from(capture + capture)));
+});
+
 test('original dashboard CSV and exported CSV', () => {
   const d = parse(Buffer.from('source,channel,seq,time_us,raw,value,unit,status,quality\nMOCK ESP32,距離,1,5000,20000,20000,mm,6,無効'));
   assert.equal(d.isDemo,true);

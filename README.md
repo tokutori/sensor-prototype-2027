@@ -2,7 +2,45 @@
 
 2027年度機体向けのセンサー試作。高度・姿勢・迎え角に関わる信号を同じ時間軸で比較し、記録した値と除外候補を分けて検証する。
 
-**現在使えるもの**は、PC用の[波形ビューア](viewer/index.html)、Rustの[ログ形式と変換処理](sensor-core/src/lib.rs)、模擬ログ生成ツール。以下のXIAO ESP32C3の配線とファームウェアは設計案。実機での6機種同時取得、SDカードへの書き込み、別マイコンとの時刻同期は未実装。
+XIAO ESP32C3向けの[試作ファームウェア](firmware/src/main.rs)、[共通ログ形式](sensor-core/src/lib.rs)、[PC用ビューア](viewer/index.html)を含む。6機種のデータを取得し、時刻と状態を付けてmicroSDに保存する。実機での同時取得レート、SDの連続書き込み、同期精度は未検証。
+
+## XIAO ESP32C3で試す
+
+Rust stableとespflashを使用する。リポジトリ直下で初回に次を実行する。
+
+```powershell
+rustup target add --toolchain stable riscv32imc-unknown-none-elf
+cargo +stable install espflash --locked
+```
+
+1. 下の配線図を確認する。SDに記録する場合はMBRの第1パーティションがFAT16またはFAT32のカードを、電源投入前に挿す。exFATには対応しない。最初はテスト用カードを使う。
+2. USBで接続し、下表から1つ選んで書き込む。書き込み後はUSBシリアルモニターが開く。書き込みモードに入れない場合はB（BOOT）を押したままR（RESET）を押して放し、Bを放して再実行する。
+3. 起動すると計測を開始する。`[sd] created LOG00001.S27` で記録開始を確認する。起動ごとに新しいファイルを作る。SDの初期化や書き込みに失敗した場合は `sd=false` でUSBへの診断出力を続ける。カードの再検出には再起動が必要。
+4. **記録停止はBを0.5秒以上長押し**する。キューを空にしてファイルを閉じる。`[stop] SD closed` または終了音2回を確認し、電源を切ってからカードを抜く。記録中の電源断でデータが失われる可能性がある。Bを放してRを押すと次の記録を始める。
+5. カードをPCで読み、ルートの `LOGxxxxx.S27` をビューアで開く。
+
+| 目的 | コマンド |
+|---|---|
+| ビルドのみ | `cargo +stable c3` |
+| 外部センサーなしでSDとビューアを試す | `cargo +stable flash-c3 --features demo` |
+| 実測する | `cargo +stable flash-c3` |
+| 時刻同期を完全に止めて実測する | `cargo +stable flash-c3 --features no-sync` |
+| 時刻同期なしのデモを試す | `cargo +stable flash-c3 --features demo,no-sync` |
+| 実測とTSD20のUSB CSV出力 | `cargo +stable flash-c3 --features usb-csv` |
+| 実測と別マイコンからのUTC取得 | `cargo +stable flash-c3 --features sync-utc` |
+
+デモ版は6機種の波形と仮の同期信号を生成し、5秒ごとに20,000 mm、範囲外、通信失敗などを混ぜる。起動表示は `Demo`、ファイルの先頭は `S27DEMO1`。日時も模擬値。実測版でセンサーを外しても模擬値には切り替わらない。デモ版では `sync-utc` と `usb-csv` を無効にする。
+
+`no-sync` はGPIO20の同期入力と外部UTCの読み出しを無効にし、模擬データを含めてSYNCレコードを出力しない。`sync-utc` と同時に指定すると `no-sync` が優先される。各センサーの起動からの経過時間（µs）と連番はそのまま記録する。起動時に `SYNC disabled` と表示する。
+
+### USBで取得状況を確認する
+
+約1秒ごとに出す配列の順序は TSD20、MB1240、DPS310、AS5600、MPU-6050、ICM-45688-P、SYNC。未接続のPWとSYNCはエッジが届くまで0 Hzになる。
+
+- `Hz` は記録側が処理した正常レコードの毎秒換算値。`errors` は範囲外などを含むエラー数、`missed` は連番の欠落数。集計間隔はSDの待ち時間で変動する。
+- `dropped` は起動からのキューあふれ件数。`sd_max_us` は直近の集計区間で最も長かった書き込み処理時間（µs）。割り込みの実行時間を含む。
+- `latest` は直近の正常値を距離mm、距離mm、気圧Pa×100、角度の生値、各IMUのZ加速度の生値の順に示す。未取得の初期値は0。TSD20の `reads`、`without20m`、`valid` は全読取Hz、20 m除外Hz、有効件数/全読取件数。
+- `usb-csv` を有効にするとTSD20の各応答も出力する。1回の起動分のUSB出力をヘッダー `seq,time_us,raw_mm,status` ごと保存すると、診断行を含むままビューアで開ける。
 
 ## PCでグラフを見る
 
@@ -30,35 +68,36 @@
 各レコードに起動を基準とする取得時刻 `time_us`、センサー別連番 `seq`、状態 `status`、時刻の取得方法、測定値を格納する。単位はµs。時刻の分解能と同期精度は別々に検証する。
 
 - 読取開始時、信号のエッジを検出した時、FIFOからサンプル時刻を復元した時を区別する。SD書き込みは後からまとめて行い、記録済みの時刻を保持する。
-- 別マイコンから届くSYNCパルスのローカル時刻を記録し、I²Cで受け取る同期番号と対応付ける。基準側にUTCがある場合だけ同じ瞬間のUnix時刻を記録する。パルス単独では日付を特定できない。
+- 標準ではGPIO20の立ち上がりを記録する。`sync-utc` で外部時計の読取を追加する。パルスから5 ms以上後にI²Cアドレス `0x42` へ `0x00` を送り、16バイトを読む。先頭4バイトがASCII `S27T`、次の4バイトが0始まりの同期番号（u32）、末尾8バイトがエッジ時のUnix時刻µs（i64）。整数はリトルエンディアン。
+- 両側で番号をそろえる。100 ms以内に番号が一致し、UTCが2000年から2099年の範囲なら採用する。読取失敗や番号の不一致はUTC未確定で記録する。外部時計側の送信実装は別途必要。ファイルのFAT日時は1980-01-01固定。
 - ビューアは最初の有効な同期点の差分からUTCを概算する。差分が1 msを超えて変化したときは警告する。時計のドリフト補正は未実装。UTCがないログは経過時間で比較する。再起動したらファイルを分ける。
 
 [バイナリ形式とCSV仕様](docs/log-format.md)
 
-## ファームウェア構成案
+## ファームウェア構成
 
-当面の対象は Seeed Studio XIAO ESP32C3。無線を使用せず、Bare-metal Rust（`#![no_std]`、`riscv32imc-unknown-none-elf`）とEmbassyで動かす。ボード固有の設定と共通ロジックを分離し、[開発方針](https://zenn.dev/bem130/articles/1b352797de94e7)に沿って共通処理をPCでもテストする。
+Bare-metal Rust（`#![no_std]`、`riscv32imc-unknown-none-elf`）と[EmbassyのRISC-V Executor](https://docs.embassy.dev/embassy-executor/0.10.0/riscv32/struct.Executor.html)を使う。無線とRTOSは使用しない。[開発方針](https://zenn.dev/bem130/articles/1b352797de94e7)に沿ってボード依存部分を分け、共通処理とドライバーをPCでもテストする。
 
 | 部分 | 役割 |
 |---|---|
-| `sensor-core/` | 現在は時刻・状態・センサー値の型とログのエンコード・デコード。ヒープと外部依存なし |
-| ESP32-C3起動処理（予定） | `esp-hal` でピン・クロック・タイマーを初期化し、[EmbassyのRISC-V Executor](https://docs.embassy.dev/embassy-executor/0.10.0/riscv32/struct.Executor.html) を起動。RTOSを使わない構成の起動・割り込み復帰を実機検証する |
-| 計測タスク（予定） | ハードウェアタイマーを基準に読取期限を決める。I²Cの利用順序とタイムアウトを管理し、SPIではIMUのFIFO回収を優先する |
-| 記録タスク（予定） | 固定容量のキューから複数件をまとめてSDへ転送する。書込停滞時の欠落件数と連番を追えるようにする |
-| `viewer/` | PC側のオフライン解析。計測の実行やSDへの書き込みには関与しない |
+| [sensor-core](sensor-core/src/lib.rs) | 時刻・状態・センサー値、ログ形式、模擬データ生成 |
+| [main.rs](firmware/src/main.rs) | esp-halの初期化、Embassyタスク、SPI共有、記録、診断、停止ボタンと確認音 |
+| [inputs.rs](firmware/src/inputs.rs) | 500 µs周期のタイマー割り込みで[I²Cの4機種](firmware/src/i2c.rs)を処理。優先度の高いGPIO割り込みで[PWとSYNC](firmware/src/capture.rs)を取得 |
+| [icm.rs](firmware/src/icm.rs) | SPIで[ICMのFIFO](https://github.com/tdk-invn-oss/zephyr.hal_tdk/tree/330218a1f25cd58eab3b81eda7510e73525c2e76/icm456xx)を1回最大8件回収。初回時刻は残件数と公称周期から推定 |
+| [storage.rs](firmware/src/storage.rs) | 1,024件のRAMキューから記録タスクが渡すデータを64件ずつ書き、約1秒ごとに未保存分とファイル長を確定。停止時に残りを書いて閉じる |
 
-`embassy-time` を使う場合はESP32-C3用の時間ドライバーが必要。初期試作ではHALの非同期タイマーと単調時計を使う案を優先する。通常の非同期処理だけでは周期や応答時間を保証できない。
+I²Cは機種ごとに初期化する。設定失敗または読取3回連続失敗で約500 ms待って再試行する。TSD20はID確認後にレーザーを有効にし、停止時に消灯を指示する。通信に失敗すると消灯を確認できない。SDは初期化時400 kHz、通常16 MHz、ICMは4 MHzに設定する。長い書き込み中にはIMUのFIFOやRAMキューがあふれ得る。FIFO内に残った未回収データは停止時の保存対象に含まない。
 
 ### センサーの役割と試験条件
 
-| センサー | 測るもの | 接続 | 初期試験の目安 |
+| センサー | 測るもの | 接続 | 試作の設定・目標値 |
 |---|---|---|---|
 | [TSD20](https://digi-electronics.oss-us-west-1.aliyuncs.com/pdf/33359/TSD20-datasheet.pdf#page=8) | 赤外線ToFによる対象までの距離 | I²C `0x52` | 読取200 Hz |
 | [MB1240](https://maxbotix.com/products/mb1240) | 超音波による対象までの距離 | PW入力 | 10 Hz |
-| [DPS310](https://www.infineon.com/assets/row/public/documents/24/49/infineon-dps310-datasheet-en.pdf?fileId=5546d462576f34750157750826c42242) | 気圧・温度 | I²C `0x77` | 高精度設定で各8 Hzから |
-| [AS5600](https://cdn.sparkfun.com/assets/f/a/b/b/a/AS5600_Datasheet.pdf) | 風見の磁石の角度 | I²C `0x36` | 読取1 kHzから |
-| [MPU-6050](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map.pdf#page=12) | 3軸加速度・3軸角速度 | I²C `0x68` | 1 kHz |
-| [ICM-45688-P](https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/invensense%2Cicm45688p-spi.html) | 3軸加速度・3軸角速度 | SPI＋FIFO | 低レートから段階的に引き上げる |
+| [DPS310](https://www.infineon.com/assets/row/public/documents/24/49/infineon-dps310-datasheet-en.pdf?fileId=5546d462576f34750157750826c42242) | 気圧・温度 | I²C `0x77` | 各8 Hz、気圧64倍・温度1倍 |
+| [AS5600](https://cdn.sparkfun.com/assets/f/a/b/b/a/AS5600_Datasheet.pdf) | 風見の磁石の角度 | I²C `0x36` | 読取1 kHz |
+| [MPU-6050](https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map.pdf#page=12) | 3軸加速度・3軸角速度 | I²C `0x68` | 1 kHz、±2 g、±250 °/s |
+| [ICM-45688-P](https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/invensense%2Cicm45688p-spi.html) | 3軸加速度・3軸角速度 | SPI＋FIFO | 800 Hz、±16 g、±2,000 °/s |
 
 距離計2機種とIMU2機種のデータは独立に残す。精度や欠測傾向を比較するまで自動で統合・切り替えはしない。距離から鉛直高度への換算には姿勢と取付方向、気圧高度には基準気圧、迎え角には風見の零点と取付角が必要。IMUの生値から姿勢角を推定する処理は別途必要になる。
 
@@ -77,7 +116,7 @@
 | D6 | 21 | SPK用PWM。UART0 TXと兼用 |
 | D7 | 20 | 別マイコンからのSYNC入力。UART0 RXと兼用 |
 | D8 | 8 | ICMのCS。リセット時High |
-| D9 | 9 | BOOTボタン専用。起動中は解放 |
+| D9 | 9 | BOOTボタン。起動時は解放、記録中は長押しで停止 |
 | D10 | 10 | SPI MOSI |
 
 [Seeedの端子表](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)と[Espressifの起動条件](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c3/schematic-checklist.html)を参照。GPIO2・8・9は起動に影響する。標準のSPIピン配置を変更して使う。USBのGPIO18・19は予約する。旧試験機のD0～D2のADC計測と同時には使えない。全機能を載せると予備ピンは残らない。
@@ -94,7 +133,7 @@
 
 カードスロットは秋月電子の [AE-MICRO-SD-DIP](https://akizukidenshi.com/goodsaffix/K-5488_AE-MICRO-SD-DIP.pdf) を仮定。ICMモジュールの電圧と端子は未確定。両CSをHighにした後、IMUとの通信を始める前にSDカードをSPIモードにする。[SPIバス共有の初期化手順](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/sdspi_share.html)と[SDのプルアップ要件](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/sd_pullup_requirements.html)を参照。
 
-IMUの割り込み専用線は割り当てず、FIFOを定期的に読み出す。SDがバスを占有する間はIMUのFIFOも消費するため、RAMの記録キューと別にFIFOあふれを検証する。書込時間の最大値と連番欠落を記録し、実用レートを決める。
+IMUの割り込み専用線は割り当てず、FIFOを定期的に読み出す。SDがバスを占有する間はIMUのFIFOも消費するため、RAMの記録キューと別にFIFOあふれを検証する。USBで書込時間の最大値と連番欠落を確認し、実用レートを決める。
 
 ### 超音波、音、同期信号
 
@@ -117,11 +156,13 @@ rustup target add riscv32imc-unknown-none-elf
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --locked
-cargo build --locked --target riscv32imc-unknown-none-elf
+cargo +stable c3
+cargo +stable c3 --features demo
+cargo +stable c3 --features sync-utc,usb-csv
 node --test tests/log.test.cjs
 cargo run --locked --example sample -- target/sample.s27
 ```
 
-最後のコマンドは5秒間の模擬ログを生成する。出力先に同名ファイルがある場合は別名を指定する。RISC-V向けのビルド対象は共通ライブラリで、現時点で基板に書き込めるファームは含まない。
+最後のコマンドは5秒間の模擬ログを生成する。出力先に同名ファイルがある場合は別名を指定する。PCテストは模擬I²C・SPIとメモリ上のFAT16を含む。実機試験ではデモ版、各機種単独、全機種の順に記録して、欠測と書き込み時間を確認する。
 
 ビューアは [Klee One](https://github.com/google/fonts/tree/main/ofl/kleeone) のサブセットを使用。[SIL Open Font License 1.1](viewer/OFL.txt) を同梱する。

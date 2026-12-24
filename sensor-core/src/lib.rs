@@ -14,6 +14,8 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
+pub mod demo;
+
 pub const HEADER_SIZE: usize = 8;
 pub const RECORD_SIZE: usize = 40;
 

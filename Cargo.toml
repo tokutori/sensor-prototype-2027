@@ -1,3 +1,7 @@
 [workspace]
-members = ["sensor-core"]
+members = ["sensor-core", "firmware"]
 resolver = "3"
+
+[profile.release]
+opt-level = "s"
+debug = "line-tables-only"

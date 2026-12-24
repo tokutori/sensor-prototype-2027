@@ -106,7 +106,13 @@
   }
 
   function csv(text) {
-    const lines = text.trim().split(/\r?\n/);
+    let lines = text.trim().split(/\r?\n/);
+    // An S27 USB recording also carries the boot banner and status messages.
+    const usbHeader = lines.indexOf('seq,time_us,raw_mm,status');
+    if (usbHeader >= 0) {
+      lines = lines.slice(usbHeader).filter(line =>
+        !/^\[(status|latest|sd|sync|stop)\] /.test(line));
+    }
     const header = fields(lines[0]).map(x => x.trim());
     const col = key => header.indexOf(key);
     const t = col('time_us'), n = col('seq'), st = col('status'), chan = col('channel');
