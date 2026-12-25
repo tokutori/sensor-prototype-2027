@@ -98,7 +98,7 @@ impl Stats {
                 self.at_limit += u32::from(mm == 20_000);
                 self.valid += u32::from(r.status == Status::Ok && (50..20_000).contains(&mm));
             }
-            #[cfg(all(feature = "usb-csv", not(feature = "demo")))]
+            #[cfg(all(feature = "usb-csv", not(any(feature = "demo", feature = "usb-live"))))]
             println!("{},{},{},{}", r.seq, r.time_us, mm, r.status as u8);
         }
         if r.status == Status::Ok {
@@ -253,8 +253,10 @@ async fn recorder(p: Peripherals) {
     let mut pressed = None;
     let mut stopping = false;
     println!("[order] TSD20 MB1240 DPS310 AS5600 MPU6050 ICM45688P SYNC");
-    #[cfg(all(feature = "usb-csv", not(feature = "demo")))]
+    #[cfg(all(feature = "usb-csv", not(any(feature = "demo", feature = "usb-live"))))]
     println!("seq,time_us,raw_mm,status");
+    #[cfg(feature = "usb-live")]
+    let mut stream = sensor_firmware::stream::Stream::new(header);
     if logger.is_some() {
         tone.set_duty(20).unwrap()
     }
@@ -314,6 +316,13 @@ async fn recorder(p: Peripherals) {
                 break;
             };
             stats.add(record);
+            #[cfg(feature = "usb-live")]
+            stream.push(
+                record,
+                now(),
+                logger.is_some(),
+                esp_println::Printer::write_bytes,
+            );
             if let Some(log) = logger.as_mut() {
                 let start = now();
                 let result = log.push(record, start);
@@ -333,6 +342,13 @@ async fn recorder(p: Peripherals) {
                 let _ = logger.take().unwrap().finish();
             }
         }
+        #[cfg(feature = "usb-live")]
+        stream.tick(
+            now(),
+            logger.is_some(),
+            stopping && drained,
+            esp_println::Printer::write_bytes,
+        );
         if stopping && drained {
             if let Some(log) = logger.take() {
                 match log.finish() {

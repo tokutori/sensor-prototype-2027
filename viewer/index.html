@@ -4,13 +4,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
-<title>SDログ 波形ビューア</title>
+<title>Sensor 2027 波形ビューア</title>
 <link rel="stylesheet" href="style.css">
 <body>
 <header>
-  <h1>SDログ <span>波形ビューア</span></h1>
+  <h1>Sensor 2027 <span>波形ビューア</span></h1>
   <input id="file" type="file" hidden>
   <button id="open">ログを開く</button><button id="demo">デモ</button>
+  <button id="live" aria-pressed="false">USB ライブ</button>
+  <button id="hold" hidden>一時停止</button>
+  <button id="saveLive" hidden>全データCSV保存</button>
+  <span id="link" hidden></span>
   <strong id="source"></strong>
   <button id="settings">表示設定</button><button id="help">使い方</button><button id="full">全画面</button>
 </header>
@@ -18,9 +22,10 @@
 <section id="welcome">
   <div>
     <svg viewBox="0 0 160 64" aria-hidden="true"><path d="M0 32h160M80 0v64" stroke="#404040"/><path d="M2 32h30l10-14 16 35 16-48 16 54 16-38 14 11h38" stroke="#58cdfd" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/></svg>
-    <h2>SDカードのログをここにドロップ</h2>
+    <h2>SDログ・CSVをここにドロップ</h2>
     <p>ファイルはこの端末で処理する。インターネット接続は不要。</p>
     <button id="pick">ファイルを選択</button> <button id="try">模擬データで試す</button>
+    <p id="liveHint">USB で計測するときは <code>uv run tools/usb_live.py</code> を起動し、<a href="http://127.0.0.1:8768/#live">ライブ画面</a>を開く。</p>
   </div>
 </section>
 <main hidden>
@@ -33,9 +38,9 @@
       <div class="stat">20 m除外 <output id="below"></output></div>
       <div class="stat">有効率 <output id="valid"></output></div>
     </section>
-    <section class="export">
-      <div class="line"><select id="range" aria-label="CSV出力区間"><option value="window">表示区間</option><option value="all">全期間</option></select><button id="save">CSV保存</button></div>
-      <small>チェックした信号を出力</small>
+    <section class="export" id="export">
+      <div class="line"><select id="range" aria-label="CSV出力区間"><option value="complete">全信号・全期間</option><option value="window">選択・表示区間</option><option value="all">選択・全期間</option></select><button id="save">CSV保存</button></div>
+      <small>初期設定は全信号・全期間</small>
     </section>
   </aside>
   <section id="scope">
@@ -72,6 +77,7 @@
 </dialog>
 <dialog id="guide">
   <form method="dialog" class="line"><h2>波形の見方</h2><button>閉じる</button></form>
+  <p>USBの「全データCSV保存」はライブ開始からの全受信データを出力する。画面の30秒を超えた期間、非表示の信号、一時停止中の点も含む。PCの受信日時とESP32の取得時刻は別の列に入る。再読み込みや次の計測を始める前に保存する。</p>
   <p>横軸は起動からの秒数。波形をクリックすると共通カーソルが移動し、各信号で最も近いサンプルの値を表示する。Escで最大化を解除できる。</p>
   <p>縦軸の全範囲は数値を持つすべての点を含む。自動は上下2%を除いて軸を調整する。軸外の点は上下端、読取失敗は赤い帯で示す。</p>
   <p>TSD20の全読取は20,000 mmや範囲外コード50,000を含む。20 m除外は20,000だけを除く。Hzは表示区間の読取数を区間の秒数で割った平均。有効率は全読取のうち正常応答で50～19,999 mmの割合。</p>
@@ -79,6 +85,7 @@
   <a href="OFL.txt">Klee One ライセンス</a>
 </dialog>
 <script src="log.js"></script>
+<script src="live.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

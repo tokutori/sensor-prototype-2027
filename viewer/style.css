@@ -17,6 +17,11 @@ h1{margin:0 .55rem 0 0}
 h1 span,a,#settings{color:var(--blue)}
 #source{flex:1;min-width:4em;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#94ee99}
 #source.mock,#cursor,#judge,#error{color:var(--gold)}
+#link{font-size:.85rem;color:#94ee99}
+#link.wait,#hold[aria-pressed=true]{color:var(--gold)}
+#liveHint{font-size:.85rem}
+#liveHint code{color:var(--blue)}
+#hold[aria-pressed=true]{border-color:var(--gold);background:#382803}
 #error{font-size:.87rem;background:#361f0c;border-bottom:1px solid #693d1b;padding:.32rem .8rem;max-height:12vh;overflow:auto}
 #welcome{margin:auto;text-align:center;max-width:90vw}
 #welcome div{padding:4rem;border:1px dashed #555;background:#0c0c0c}

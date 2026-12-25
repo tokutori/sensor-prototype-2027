@@ -18,6 +18,7 @@ demo = ["board"]
 sync-utc = ["board"]
 no-sync = ["board"]
 usb-csv = ["board"]
+usb-live = ["board"]
 
 [dependencies]
 sensor-core = { path = "../sensor-core" }

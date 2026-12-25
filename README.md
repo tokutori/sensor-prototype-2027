@@ -13,11 +13,16 @@ rustup target add --toolchain stable riscv32imc-unknown-none-elf
 cargo +stable install espflash --locked
 ```
 
-1. 下の配線図を確認する。SDに記録する場合はMBRの第1パーティションがFAT16またはFAT32のカードを、電源投入前に挿す。exFATには対応しない。最初はテスト用カードを使う。
-2. USBで接続し、下表から1つ選んで書き込む。書き込み後はUSBシリアルモニターが開く。書き込みモードに入れない場合はB（BOOT）を押したままR（RESET）を押して放し、Bを放して再実行する。
-3. 起動すると計測を開始する。`[sd] created LOG00001.S27` で記録開始を確認する。起動ごとに新しいファイルを作る。SDの初期化や書き込みに失敗した場合は `sd=false` でUSBへの診断出力を続ける。カードの再検出には再起動が必要。
-4. **記録停止はBを0.5秒以上長押し**する。キューを空にしてファイルを閉じる。`[stop] SD closed` または終了音2回を確認し、電源を切ってからカードを抜く。記録中の電源断でデータが失われる可能性がある。Bを放してRを押すと次の記録を始める。
-5. カードをPCで読み、ルートの `LOGxxxxx.S27` をビューアで開く。
+下の配線図を確認する。SDに記録する場合はMBRの第1パーティションがFAT16またはFAT32のカードを、電源投入前に挿す。exFATには対応しない。最初はテスト用カードを使う。
+
+**USBで波形を見ながら全期間のCSVを保存する場合は、ここから[USBライブの手順](#usbで全センサーをライブ表示する)へ進む。** 下表のファームウェアを先に書き込む必要はない。SDカードがなくてもUSBライブを使える。
+
+### SD単体での記録とシリアルモニター
+
+1. USBで接続し、下表から1つ選んで書き込む。書き込み後はUSBシリアルモニターが開く。書き込みモードに入れない場合はB（BOOT）を押したままR（RESET）を押して放し、Bを放して再実行する。
+2. 起動すると計測を開始する。`[sd] created LOG00001.S27` で記録開始を確認する。起動ごとに新しいファイルを作る。SDの初期化や書き込みに失敗した場合は `sd=false` でUSBへの診断出力を続ける。カードの再検出には再起動が必要。
+3. **記録停止はBを0.5秒以上長押し**する。キューを空にしてファイルを閉じる。`[stop] SD closed` または終了音2回を確認し、電源を切ってからカードを抜く。記録中の電源断でデータが失われる可能性がある。Bを放してRを押すと次の記録を始める。
+4. カードをPCで読み、ルートの `LOGxxxxx.S27` をビューアで開く。
 
 | 目的 | コマンド |
 |---|---|
@@ -33,6 +38,34 @@ cargo +stable install espflash --locked
 
 `no-sync` はGPIO20の同期入力と外部UTCの読み出しを無効にし、模擬データを含めてSYNCレコードを出力しない。`sync-utc` と同時に指定すると `no-sync` が優先される。各センサーの起動からの経過時間（µs）と連番はそのまま記録する。起動時に `SYNC disabled` と表示する。
 
+### USBで全センサーをライブ表示する
+
+PCに[uv](https://docs.astral.sh/uv/)を導入し、データ通信対応のUSBケーブルでXIAOを1台接続する。シリアルモニターと旧TSD20のUSB画面を閉じる。以下はリポジトリ直下のPowerShellで実行する。
+
+**初回とファームウェア変更時**に、外部時刻同期を無効にした実測版を書き込む。
+
+```powershell
+cargo +stable c3 --features usb-live,no-sync
+if ($LASTEXITCODE -eq 0) { espflash flash --chip esp32c3 --after watchdog-reset target/riscv32imc-unknown-none-elf/release/sensor-esp32c3 }
+```
+
+**計測時**は書き込み完了後にPC側のサーバーを起動し、ターミナルを開いたままにする。
+
+```powershell
+uv run tools/usb_live.py
+```
+
+[USBライブ画面](http://127.0.0.1:8768/#live)を開く。uvが初回にPythonの依存パッケージを取得する。複数のESP32があるときは `uv run tools/usb_live.py --port COM5` のように指定する。USBを開くのはライブ画面の接続中のみ。再書き込みの前には全タブで「USB 切断」を押す。
+
+- USBライブは受信した全信号を初期表示する。6機種すべての記録が届くと17信号になる。左のチェックで個別に表示を切り替えられる。ファイルを開いた場合は従来どおり先頭3信号とTSD20を初期表示する。
+- 標準の表示幅は2秒。画面には直近約30秒を保持し、約33 msごとに描画を更新する。グラフを押すと一時停止して値を読める。受信は続き、「最新に戻る」で追従を再開する。
+- **全データCSV保存**はそのタブのUSBライブ開始から保存要求をPCが受けた時点までの全受信レコードを出力する。非表示の信号、エラー、同期イベント、表示を一時停止した期間も含む。再度保存すると同じセッションの先頭から出力する。画面の描画が追いつかない場合にも、PCで正常に受信したデータを残す。
+- 全件の記録にはタブごとにPCの一時ファイルを使う。6機種で毎秒3,019件の場合は約576 MB/時。USB切断後も同じ画面から保存できる。ページの再読み込み、別ログの読み込み、次のライブ開始、サーバー終了の前に保存する。一時ファイルはサーバー終了時に削除する。
+- `pc_received_at` はPCの受信日時（タイムゾーン付き）、`pc_received_unix_us` は同じ時刻のUnixマイクロ秒。同じUSB読み取りで届いた点は同じ受信日時を持つ。細かい取得間隔はESP32の `time_us` で比較する。
+- SDカードが使えるときは並行して記録する。停止時は基板のBを長押しして「SD 保存完了」を確認する。「一時停止」と「USB 切断」はSD記録を停止しない。
+- `usb-live` は6機種の取得結果を最大30件または約10 ms単位で送る。上部の「USB 欠落」は受信フレームの連番の飛びを数える。センサーの読取エラーやRAMのキューあふれは別に発生し得る。SDの書込時間やUSBの混雑で更新は遅れる場合がある。
+- センサーなしで動作を試す場合はビルドに `--features usb-live,demo,no-sync` を指定する。模擬データには画面とCSVに印が付く。`usb-live` と `usb-csv` を併用した場合はバイナリのライブ送信を優先する。
+
 ### USBで取得状況を確認する
 
 約1秒ごとに出す配列の順序は TSD20、MB1240、DPS310、AS5600、MPU-6050、ICM-45688-P、SYNC。未接続のPWとSYNCはエッジが届くまで0 Hzになる。
@@ -47,7 +80,7 @@ cargo +stable install espflash --locked
 1. リポジトリをダウンロードして展開し、`viewer/index.html` をブラウザで開く。`viewer` フォルダーのファイルは一緒に置く。ブラウザ内で処理し、サーバーへのアップロードは行わない。
 2. 「ログを開く」からSDカードの `.s27` ファイルを選ぶ。ドラッグ＆ドロップにも対応。実測ログがなくても「模擬データで試す」で操作できる。[TSD20試験機](https://github.com/tokutori/tsd_test_esp)のWeb画面で保存したCSVと、USB版の `seq,time_us,raw_mm,status` 形式も読める。
 3. 左の信号一覧から比較対象を選ぶ。時間幅と表示位置を変え、グラフをクリックすると各信号の近い時刻の値が出る。「最大化」は1波形、「全画面」は画面全体に作用する。「表示設定」でUI倍率と点の大きさを変えられる。
-4. 表示区間または全期間を指定し、「CSV保存」で選択中の信号を出力する。原本の `.s27` はそのまま保管する。CSVは解析用で、同期イベントや時刻の取得方法を含む原本の全情報は保持しない。
+4. ファイルからの「CSV保存」は初期設定で全信号・全期間を出力する。選択した信号に絞ることもできる。PC受信時刻のないファイルは該当列を空欄にする。原本の `.s27` はそのまま保管する。
 
 ![PC用ビューアで模擬ログを比較する例](docs/viewer.png)
 
@@ -149,7 +182,7 @@ D6 GPIO21 ── PWM ──→ 起動時ミュート付きドライバー ──
 
 ## 開発と検証
 
-Rust stableを使う。次のコマンドはリポジトリ直下で実行する。最後の2行はPC用で、Node.jsとRustを使用する。
+Rust stable、Node.js、uvを使う。次のコマンドはリポジトリ直下で実行する。
 
 ```powershell
 rustup target add riscv32imc-unknown-none-elf
@@ -159,7 +192,9 @@ cargo test --locked
 cargo +stable c3
 cargo +stable c3 --features demo
 cargo +stable c3 --features sync-utc,usb-csv
-node --test tests/log.test.cjs
+cargo +stable c3 --features usb-live,no-sync
+node --test tests/log.test.cjs tests/live.test.cjs
+uv run --with aiohttp --with pyserial python -B tests/usb_live_test.py
 cargo run --locked --example sample -- target/sample.s27
 ```
 

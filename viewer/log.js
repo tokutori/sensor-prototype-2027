@@ -30,8 +30,8 @@
       }
       return c;
     }
-    function finish() {
-      if (!channels.size) throw Error('表示できるセンサーの記録がない。');
+    function finish(allowSyncOnly=false) {
+      if (!channels.size && !(allowSyncOnly && sync.length)) throw Error('表示できるセンサーの記録がない。');
       for (const c of channels.values()) {
         if (c.samples.some((s,i,a) => i && a[i-1].us > s.us)) {
           c.samples.sort((a,b) => a.us - b.us);
@@ -52,7 +52,7 @@
     return {channel, sync, warnings, finish};
   }
 
-  function binary(bytes, isDemo) {
+  function binary(bytes, isDemo, live=false) {
     const log = logBuilder(isDemo);
     const d = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const tail = (d.byteLength - 8) % 40;
@@ -83,7 +83,7 @@
         group[j].samples.push({us, seq, raw, value, status, clock});
       }
     }
-    return log.finish();
+    return log.finish(live);
   }
 
   // The monitor writes one observation per line. Accept quoted fields, including commas.
@@ -118,6 +118,8 @@
     const t = col('time_us'), n = col('seq'), st = col('status'), chan = col('channel');
     const mm = col('raw_mm'), r = col('raw'), v = col('value'), source = col('source');
     const unit = col('unit'), name = col('name'), utc = col('utc_us');
+    const pc = col('pc_received_at'), unix = col('pc_received_unix_us');
+    const clock = col('time_source'), packet = col('packet_seq'), sd = col('sd_recording');
     if (t < 0 || n < 0 || st < 0 || (mm < 0 && (chan < 0 || (r < 0 && v < 0)))) {
       throw Error('S27ログまたは対応CSVを選択する。CSVには time_us, seq, status と測定値が必要。');
     }
@@ -139,11 +141,16 @@
           (numeric(status) && (!Number.isFinite(raw) || !Number.isFinite(value)))) {
         throw Error('CSV ' + (i+1) + ' 行目の時刻・連番・状態・値を確認する。');
       }
-      if (!log.sync.length && Number.isSafeInteger(num(utc)) && num(utc) > 0)
-        log.sync.push({seq, us, utcUs: num(utc)});
       simulated ||= /mock|demo|模擬|デモ/i.test(f[source] ?? '') || status === 6;
+      const meta=pc>=0 ? {received:f[pc],unix:f[unix],clock:f[clock],packet:f[packet],sd:f[sd],source:f[source]} : {};
+      if(id==='sync'){
+        log.sync.push({seq,us,utcUs:status===0 && num(utc)>0?num(utc):null,...meta});
+        continue;
+      }
+      if (!log.sync.length && Number.isSafeInteger(num(utc)) && num(utc) > 0)
+        log.sync.push({seq, us, utcUs: num(utc), inferred:true});
       const c = log.channel(id, f[name] || desc?.[1] || key, f[unit] ?? desc?.[2] ?? '');
-      c.samples.push({us, seq, raw: Number.isFinite(raw) ? raw : 0, value, status});
+      c.samples.push({us, seq, raw: Number.isFinite(raw) ? raw : 0, value, status,...meta});
     }
     const data = log.finish();
     data.isDemo = simulated;
@@ -188,5 +195,12 @@
     return log.finish();
   }
 
-  globalThis.SensorLog = {parse, demo};
+  function packet(bytes) {
+    if(bytes.length<52||bytes[0]!==83||bytes[1]!==50||bytes[2]!==55||bytes[3]!==33||
+        bytes[4]>3||bytes[5]>30||bytes.length!==12+40*bytes[5])throw Error('USB フレーム形式エラー');
+    // The bridge has already checked the checksum. Skip 4 bytes so the remaining
+    // envelope takes exactly the same space as the eight-byte file header.
+    return binary(bytes.subarray(4),!!(bytes[4]&1),true);
+  }
+  globalThis.SensorLog = {parse, demo, packet};
 })();

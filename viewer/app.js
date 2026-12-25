@@ -50,7 +50,7 @@ function add(c,index){
   label.querySelector('span').textContent=c.name;
   c.check=label.querySelector('input');
   c.reading=label.querySelector('output');
-  c.check.checked=index<3||!!c.marks;
+  c.check.checked=liveSession ? !liveSolo || index===0 : index<3||!!c.marks;
   c.check.onchange=()=>{if(!selected().length)c.check.checked=true;layout()};
   $('channels').append(label);
   c.row=$('tile').content.firstElementChild.cloneNode(true);
@@ -100,12 +100,17 @@ function show(data,name){
 }
 function warning(msg){$('error').textContent=msg;$('error').hidden=!msg}
 async function load(file){
+  if(liveSession)stopLive();
   const token=++request;
   try{
     const bytes=file?await file.arrayBuffer():null;
     if(token!==request)return;
     const data=file?SensorLog.parse(bytes,file.name):SensorLog.demo();
     if(!file)data.isDemo=true;
+    captureId=null;
+    $('saveLive').hidden=true;
+    $('export').hidden=false;
+    $('range').value='complete';
     show(data,file?file.name:'デモ');
   }catch(e){if(token===request)warning('読込失敗　'+e.message)}
 }
@@ -134,8 +139,8 @@ function layout(){
   }
   redraw();
 }
-$('all').onclick=()=>{for(const c of channels)c.check.checked=true;layout()};
-$('solo').onclick=()=>{channels.forEach((c,i)=>c.check.checked=!i);layout()};
+$('all').onclick=()=>{liveSolo=false;for(const c of channels)c.check.checked=true;layout()};
+$('solo').onclick=()=>{liveSolo=true;channels.forEach((c,i)=>c.check.checked=!i);layout()};
 $('judge').onclick=()=>{judge=!judge;$('judge').setAttribute('aria-pressed',judge);layout()};
 new ResizeObserver(layout).observe($('rows'));
 function windowAt(pos,width){
@@ -151,19 +156,24 @@ function windowAt(pos,width){
   redraw();
 }
 function zoom(width,anchor=cursor){
+  if(liveSession&&!hold){
+    liveWidth=clamp(width,10000,30000000);
+    dirty=true;updateLive();return;
+  }
   const w=clamp(width,Math.min(total(),10000),total());
   windowAt(anchor-(anchor-from)*w/span,w);
 }
-$('pan').oninput=e=>windowAt(start+(total()-span)*e.target.value/10000,span);
-$('back').onclick=()=>windowAt(from-span,span);
-$('next').onclick=()=>windowAt(from+span,span);
+$('pan').oninput=e=>{pauseLive();windowAt(start+(total()-span)*e.target.value/10000,span)};
+$('back').onclick=()=>{pauseLive();windowAt(from-span,span)};
+$('next').onclick=()=>{pauseLive();windowAt(from+span,span)};
 $('zoomIn').onclick=()=>zoom(span/2);
 $('zoomOut').onclick=()=>zoom(span*2);
-for(const b of document.querySelectorAll('[data-width]'))b.onclick=()=>zoom(Number(b.dataset.width)*1e6||total());
+for(const b of document.querySelectorAll('[data-width]'))b.onclick=()=>zoom(Number(b.dataset.width)*1e6||(liveSession&&!hold?30000000:total()));
 function interact(canvas){
   let drag;
   const fraction=e=>clamp((e.clientX-canvas.getBoundingClientRect().left-left)/(canvas.clientWidth-left-10),0,1);
   canvas.onpointerdown=e=>{
+    pauseLive();
     canvas.setPointerCapture(e.pointerId);
     drag={x:e.clientX,from};cursor=from+fraction(e)*(span-1);readings();
   };
@@ -183,6 +193,7 @@ function readings(){
     .replace('Z',String(((utcUs%1000)+1000)%1000).padStart(3,'0')+'Z');
   for(const c of channels){
     const a=c.samples,i=lower(a,cursor);
+    if(!a.length){c.output.textContent='—';c.reading.textContent='— '+c.unit;continue}
     const s=i===0?a[0]:i===a.length||cursor-a[i-1].us<a[i].us-cursor?a[i-1]:a[i];
     const value=s.us>=from&&s.us<from+span&&Math.abs(s.us-cursor)<=c.step*1.5?fmt(s.value):'—';
     c.output.textContent=value;
@@ -298,15 +309,19 @@ function csv(v){
   return /[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;
 }
 $('save').onclick=()=>{
-  const chunks=['\ufefftime_us,seq,channel,value,unit,status,raw,name,source,utc_us\r\n'];
+  const chunks=['\ufefftime_us,seq,channel,value,unit,status,raw,name,source,utc_us,pc_received_at,pc_received_unix_us,time_source,packet_seq,sd_recording\r\n'];
   let text='';
-  const whole=$('range').value==='all';
-  for(const c of selected()){
+  const whole=$('range').value!=='window';
+  if($('range').value==='complete')for(const s of log.sync){
+    if(!s.inferred)text+=[s.us,s.seq,'sync',s.utcUs,'µs',0,s.utcUs??0,'SYNC',s.source??(log.isDemo?'MOCK':'実測'),s.utcUs,
+      s.received,s.unix,s.clock??1,s.packet,s.sd].map(csv).join(',')+'\r\n';
+  }
+  for(const c of $('range').value==='complete'?channels:selected()){
     const [begin,end]=bounds(c,whole);
     for(let i=begin;i<end;i++){
       const s=c.samples[i];
-      text+=[s.us,s.seq,c.id,s.value,c.unit,s.status,s.raw,c.name,log.isDemo?'MOCK':'実測',
-        log.utcOffsetUs==null?'':log.utcOffsetUs+s.us].map(csv).join(',')+'\r\n';
+      text+=[s.us,s.seq,c.id,s.value,c.unit,s.status,s.raw,c.name,s.source??(log.isDemo?'MOCK':'実測'),
+        log.utcOffsetUs==null?'':log.utcOffsetUs+s.us,s.received,s.unix,s.clock,s.packet,s.sd].map(csv).join(',')+'\r\n';
       if(text.length>262144){chunks.push(text);text=''}
     }
   }
@@ -328,6 +343,130 @@ document.onkeydown=e=>{
 };
 $('help').onclick=()=>$('guide').showModal();
 $('settings').onclick=()=>$('preferences').showModal();
+let socket=null, linkTimer=0, paintTimer=0, liveSession=null, rendered=null, hold=false, captureId=null;
+$('saveLive').onclick=()=>{
+  if(!captureId)return;
+  const a=document.createElement('a');
+  a.href='/capture/'+captureId+'.csv';
+  a.download='';
+  a.click();
+};
+let liveWidth=2000000, dirty=false, liveSolo=false;
+function link(text,waiting=false){
+  $('link').hidden=false;
+  $('link').classList.toggle('wait',waiting);
+  $('link').textContent=text;
+}
+function pauseLive(value=true){
+  if(!liveSession || hold===value)return;
+  hold=value;
+  $('hold').textContent=hold?'最新に戻る':'一時停止';
+  $('hold').setAttribute('aria-pressed',hold);
+  // The USB receiver continues to fill the rolling window while inspecting a snapshot.
+  if(hold)for(const c of channels)c.samples=c.samples.slice();
+  else {dirty=true;updateLive()}
+}
+function stopLive(){
+  clearTimeout(linkTimer);clearInterval(paintTimer);
+  const old=socket;socket=null;old?.close();
+  liveSession=rendered=null;
+  hold=false;
+  $('live').textContent='USB ライブ';
+  $('live').setAttribute('aria-pressed','false');
+  $('hold').hidden=$('link').hidden=true;
+  if(location.hash==='#live')window.history.replaceState(null,'',location.pathname+location.search);
+}
+function connectLive(){
+  const ws=socket=new WebSocket('ws://'+location.host+'/usb?session='+captureId);
+  ws.binaryType='arraybuffer';
+  ws.onmessage=e=>{
+    if(socket!==ws)return;
+    if(typeof e.data==='string'){
+      if(e.data==='capture-error'){
+        $('saveLive').disabled=true;
+        warning('PCの一時保存に失敗。空き容量を確認する。全件のCSVは保存できない。');
+        return;
+      }
+      if(dirty)updateLive();
+      link(e.data,true);
+      return;
+    }
+    try {
+      liveSession.feed(new Uint8Array(e.data));
+      dirty=true;
+    } catch(err){link(err.message,true)}
+  };
+  ws.onclose=()=>{
+    if(socket!==ws)return;
+    link('USB サーバーに再接続中',true);
+    linkTimer=setTimeout(connectLive,1200);
+  };
+}
+function startLive(){
+  if(!['localhost','127.0.0.1'].includes(location.hostname)||location.port==='8767'){
+    window.open('http://127.0.0.1:8768/#live','_blank','noopener');
+    return;
+  }
+  ++request;
+  captureId=crypto.randomUUID();
+  $('export').hidden=true;
+  $('saveLive').hidden=true;
+  $('saveLive').disabled=false;
+  liveSession=new S27Live.Session();
+  rendered=null;hold=false;dirty=false;liveSolo=false;liveWidth=2000000;
+  $('live').textContent='USB 切断';
+  $('live').setAttribute('aria-pressed','true');
+  $('hold').textContent='一時停止';
+  $('hold').setAttribute('aria-pressed','false');
+  $('hold').hidden=true;
+  $('welcome').hidden=false;main.hidden=true;
+  $('source').textContent='';
+  warning('');
+  link('USB 接続中',true);
+  connectLive();
+  paintTimer=setInterval(updateLive,33);
+}
+function updateLive(){
+  if(!liveSession || !dirty || !liveSession.channels.size)return;
+  const h=liveSession;
+  dirty=false;
+  link((h.isDemo?'模擬':'実測')+'・USB ／ SD '+(h.sd?'記録中':'なし')+
+    ' ／ USB 欠落 '+h.missing+(h.clockWarning?' ／ 同期ずれ':''),h.missing>0||h.clockWarning);
+  if(hold)return;
+  const list=[...h.channels.values()];
+  if(rendered!==h.channels){
+    rendered=h.channels;
+    show({channels:list.map(c=>({...c})),isDemo:h.isDemo,utcOffsetUs:h.utcOffsetUs},'USB');
+    $('hold').hidden=false;
+    $('saveLive').hidden=false;
+  }
+  log.utcOffsetUs=h.utcOffsetUs;
+  let changed=false,points=0;
+  for(let i=0;i<list.length;i++){
+    const src=list[i];
+    if(i>=channels.length){
+      channels.push({...src});
+      add(channels[i],i);
+      changed=true;
+    }
+    const c=channels[i],a=c.samples=src.samples;
+    points+=a.length;
+    if(a.length>1)c.step=Math.max(1,(a.at(-1).us-a[0].us)/(a.length-1));
+    if(c.marks)c.marks=candidates(a);
+  }
+  if(changed){
+    $('distance').hidden=!channels.some(c=>c.marks);
+    layout();
+  }
+  start=Math.max(h.first,h.latest-30000000);
+  stop=h.latest+1;
+  cursor=h.latest;
+  const width=Math.min(liveWidth,total());
+  windowAt(stop-width,width);
+  $('info').textContent=channels.length+' 信号　'+points.toLocaleString()+' 点 ／ 直近30秒';
+}
+$('live').onclick=()=>liveSession?stopLive():startLive();
+$('hold').onclick=()=>pauseLive(!hold);
 function scale(){
   document.documentElement.style.fontSize=$('size').value+'%';
   $('sizeText').textContent=$('size').value+'%';
@@ -337,4 +476,5 @@ function scale(){
 $('size').oninput=$('dot').oninput=scale;
 $('reset').onclick=()=>{$('size').value=100;$('dot').value=2;scale()};
 scale();
+if(location.hash==='#live')startLive();
 })();
