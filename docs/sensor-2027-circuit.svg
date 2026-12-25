@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 2100 1485"><title>モジュール間回路図</title>
+<rect x="0" y="0" width="2100" height="1485" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="48" y="42" width="10" height="86" rx="0" fill="#006b68" stroke="none" stroke-width="1"/>
+<text x="80" y="72" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#006b68" text-anchor="start">TOKUTORI    /    SENSOR 2027     +     XIAO ESP32C3</text>
+<text x="79" y="123" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="40" font-weight="700" fill="#112b41" text-anchor="start">モジュール間回路図</text>
+<text x="2053" y="82" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#112b41" text-anchor="end">S27   /   01    •    03</text>
+<text x="2053" y="121" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="21" font-weight="700" fill="#435f73" text-anchor="end">3.3 V 系   /   I²C  400 kHz   /   SPI  モード 0</text>
+<polyline points="48,149 2052,149" fill="none" stroke="#112b41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="194" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#006b68" text-anchor="start">01</text>
+<text x="103" y="194" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">I²C 共有バス</text>
+<text x="796" y="194" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#006b68" text-anchor="start">02</text>
+<text x="849" y="194" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">制御・USB</text>
+<text x="1438" y="194" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#006b68" text-anchor="start">03</text>
+<text x="1491" y="194" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">SPI 共有バス</text>
+<polyline points="529,247 692,247" fill="none" stroke="#be2936" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="253" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#be2936" text-anchor="end">3V3</text>
+<polyline points="554,247 554,314" fill="none" stroke="#008172" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="547" y="258" width="14" height="39" rx="0" fill="#ffffff" stroke="#008172" stroke-width="2"/>
+<circle cx="554" cy="247" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="554" cy="314" r="5" fill="#008172" stroke="none" stroke-width="1"/>
+<text x="569" y="283" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#008172" text-anchor="start">R1</text>
+<polyline points="554,314 554,1114" fill="none" stroke="#008172" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="542" y="305" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#008172" text-anchor="end">SDA</text>
+<polyline points="668,247 668,314" fill="none" stroke="#1966be" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="661" y="258" width="14" height="39" rx="0" fill="#ffffff" stroke="#1966be" stroke-width="2"/>
+<circle cx="668" cy="247" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="668" cy="314" r="5" fill="#1966be" stroke="none" stroke-width="1"/>
+<text x="683" y="283" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1966be" text-anchor="start">R2</text>
+<polyline points="668,314 668,1150" fill="none" stroke="#1966be" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="656" y="305" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#1966be" text-anchor="end">SCL</text>
+<rect x="49" y="332" width="408" height="148" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="67" y="368" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#006b68" text-anchor="start">J1</text>
+<text x="122" y="368" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">TSD20</text>
+<text x="67" y="405" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">2  電源 3V3    /    6  GND    /    1・5  NC</text>
+<text x="67" y="436" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">0x52    I²C モード</text>
+<polyline points="457,400 554,400" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,400 554,400" fill="none" stroke="#008172" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="400" r="4" fill="#008172" stroke="none" stroke-width="1"/>
+<circle cx="554" cy="400" r="5.7" fill="#008172" stroke="none" stroke-width="1"/>
+<text x="466" y="391" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#008172" text-anchor="start">4 SDA</text>
+<polyline points="457,436 668,436" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,436 668,436" fill="none" stroke="#1966be" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="436" r="4" fill="#1966be" stroke="none" stroke-width="1"/>
+<circle cx="668" cy="436" r="5.7" fill="#1966be" stroke="none" stroke-width="1"/>
+<text x="466" y="427" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1966be" text-anchor="start">3 SCL</text>
+<rect x="49" y="511" width="408" height="148" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="67" y="547" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#006b68" text-anchor="start">J2</text>
+<text x="122" y="547" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">DPS310</text>
+<text x="67" y="584" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">CSB・SDO を High に設定</text>
+<text x="67" y="615" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">0x77    気圧・温度</text>
+<text x="435" y="625" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#435f73" text-anchor="end">3V3  /  GND</text>
+<polyline points="457,579 554,579" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,579 554,579" fill="none" stroke="#008172" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="579" r="4" fill="#008172" stroke="none" stroke-width="1"/>
+<circle cx="554" cy="579" r="5.7" fill="#008172" stroke="none" stroke-width="1"/>
+<text x="466" y="570" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#008172" text-anchor="start">SDA</text>
+<polyline points="457,615 668,615" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,615 668,615" fill="none" stroke="#1966be" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="615" r="4" fill="#1966be" stroke="none" stroke-width="1"/>
+<circle cx="668" cy="615" r="5.7" fill="#1966be" stroke="none" stroke-width="1"/>
+<text x="466" y="606" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1966be" text-anchor="start">SCL</text>
+<rect x="49" y="690" width="408" height="148" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="67" y="726" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#006b68" text-anchor="start">J3</text>
+<text x="122" y="726" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">AS5600</text>
+<text x="67" y="763" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">3.3 V 対応基板を使用</text>
+<text x="67" y="794" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">0x36    磁気角度</text>
+<text x="435" y="804" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#435f73" text-anchor="end">3V3  /  GND</text>
+<polyline points="457,758 554,758" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,758 554,758" fill="none" stroke="#008172" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="758" r="4" fill="#008172" stroke="none" stroke-width="1"/>
+<circle cx="554" cy="758" r="5.7" fill="#008172" stroke="none" stroke-width="1"/>
+<text x="466" y="749" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#008172" text-anchor="start">SDA</text>
+<polyline points="457,794 668,794" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,794 668,794" fill="none" stroke="#1966be" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="794" r="4" fill="#1966be" stroke="none" stroke-width="1"/>
+<circle cx="668" cy="794" r="5.7" fill="#1966be" stroke="none" stroke-width="1"/>
+<text x="466" y="785" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1966be" text-anchor="start">SCL</text>
+<rect x="49" y="869" width="408" height="148" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="67" y="905" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#006b68" text-anchor="start">J4</text>
+<text x="122" y="905" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">MPU-6050</text>
+<text x="67" y="942" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">AD0 を GND に接続</text>
+<text x="67" y="973" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">0x68    加速度・角速度</text>
+<text x="435" y="983" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#435f73" text-anchor="end">3V3  /  GND</text>
+<polyline points="457,937 554,937" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,937 554,937" fill="none" stroke="#008172" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="937" r="4" fill="#008172" stroke="none" stroke-width="1"/>
+<circle cx="554" cy="937" r="5.7" fill="#008172" stroke="none" stroke-width="1"/>
+<text x="466" y="928" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#008172" text-anchor="start">SDA</text>
+<polyline points="457,973 668,973" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,973 668,973" fill="none" stroke="#1966be" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="973" r="4" fill="#1966be" stroke="none" stroke-width="1"/>
+<circle cx="668" cy="973" r="5.7" fill="#1966be" stroke="none" stroke-width="1"/>
+<text x="466" y="964" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1966be" text-anchor="start">SCL</text>
+<rect x="49" y="1048" width="408" height="148" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="67" y="1084" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#006b68" text-anchor="start">J7</text>
+<text x="122" y="1084" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">同期元 MCU</text>
+<text x="67" y="1121" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">別給電・GND 共通   /   I²C は sync-utc 時</text>
+<text x="67" y="1152" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">0x42    同期元・仮アドレス</text>
+<polyline points="457,1116 554,1116" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,1116 554,1116" fill="none" stroke="#008172" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="1116" r="4" fill="#008172" stroke="none" stroke-width="1"/>
+<circle cx="554" cy="1116" r="5.7" fill="#008172" stroke="none" stroke-width="1"/>
+<text x="466" y="1107" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#008172" text-anchor="start">SDA</text>
+<polyline points="457,1152 668,1152" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="457,1152 668,1152" fill="none" stroke="#1966be" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="1152" r="4" fill="#1966be" stroke="none" stroke-width="1"/>
+<circle cx="668" cy="1152" r="5.7" fill="#1966be" stroke="none" stroke-width="1"/>
+<text x="466" y="1143" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#1966be" text-anchor="start">SCL</text>
+<rect x="795" y="243" width="485" height="640" rx="6" fill="#eef5fa" stroke="#112b41" stroke-width="2.5"/>
+<text x="820" y="286" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#006b68" text-anchor="start">U1</text>
+<text x="1039" y="287" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="29" font-weight="700" fill="#112b41" text-anchor="middle">XIAO ESP32C3</text>
+<text x="1039" y="326" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="700" fill="#435f73" text-anchor="middle">USB-C  /  PC 給電・データ</text>
+<polyline points="796,352 1279,352" fill="none" stroke="#c6d5de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="795" cy="400" r="5" fill="#008172" stroke="none" stroke-width="1"/>
+<text x="812" y="407" font-family="Consolas, monospace" font-size="20.5" font-weight="700" fill="#008172" text-anchor="start">D4  GPIO6   SDA</text>
+<polyline points="554,400 795,400" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="554,400 795,400" fill="none" stroke="#008172" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="554" cy="400" r="6" fill="#008172" stroke="none" stroke-width="1"/>
+<circle cx="795" cy="453" r="5" fill="#1966be" stroke="none" stroke-width="1"/>
+<text x="812" y="460" font-family="Consolas, monospace" font-size="20.5" font-weight="700" fill="#1966be" text-anchor="start">D5  GPIO7   SCL</text>
+<polyline points="668,453 795,453" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="668,453 795,453" fill="none" stroke="#1966be" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="668" cy="453" r="6" fill="#1966be" stroke="none" stroke-width="1"/>
+<circle cx="795" cy="600" r="5" fill="#467313" stroke="none" stroke-width="1"/>
+<text x="812" y="607" font-family="Consolas, monospace" font-size="20.5" font-weight="700" fill="#467313" text-anchor="start">D1  GPIO3   PW</text>
+<circle cx="795" cy="678" r="5" fill="#27719d" stroke="none" stroke-width="1"/>
+<text x="812" y="685" font-family="Consolas, monospace" font-size="20.5" font-weight="700" fill="#27719d" text-anchor="start">D7  GPIO20  SYNC</text>
+<circle cx="795" cy="756" r="5" fill="#975511" stroke="none" stroke-width="1"/>
+<text x="812" y="763" font-family="Consolas, monospace" font-size="20.5" font-weight="700" fill="#975511" text-anchor="start">D6  GPIO21  PWM</text>
+<circle cx="1280" cy="400" r="5" fill="#7c45b8" stroke="none" stroke-width="1"/>
+<text x="1262" y="407" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#7c45b8" text-anchor="end">SCK  GPIO4  D2</text>
+<circle cx="1280" cy="453" r="5" fill="#a54588" stroke="none" stroke-width="1"/>
+<text x="1262" y="460" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#a54588" text-anchor="end">MISO  GPIO5  D3</text>
+<circle cx="1280" cy="506" r="5" fill="#b95c08" stroke="none" stroke-width="1"/>
+<text x="1262" y="513" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#b95c08" text-anchor="end">MOSI  GPIO10 D10</text>
+<circle cx="1280" cy="559" r="5" fill="#64502b" stroke="none" stroke-width="1"/>
+<text x="1262" y="566" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#64502b" text-anchor="end">SD_CS  GPIO2  D0</text>
+<circle cx="1280" cy="748" r="5" fill="#485ac6" stroke="none" stroke-width="1"/>
+<text x="1262" y="755" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#485ac6" text-anchor="end">IMU_CS  GPIO8  D8</text>
+<polyline points="796,796 1279,796" fill="none" stroke="#c6d5de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1038" y="831" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19.5" font-weight="700" fill="#112b41" text-anchor="middle">3V3  /  GND       5V は未配線</text>
+<text x="1038" y="862" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="700" fill="#435f73" text-anchor="middle">D9  GPIO9    基板上の BOOT 専用</text>
+<polyline points="832,500 832,558" fill="none" stroke="#be2936" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="832" y="487" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#be2936" text-anchor="middle">3V3</text>
+<polyline points="1034,500 1034,558" fill="none" stroke="#293b4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1034" y="487" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#293b4a" text-anchor="middle">GND</text>
+<polyline points="832,508 864,508" fill="none" stroke="#be2936" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="876,508 1034,508" fill="none" stroke="#293b4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="864,496 864,520" fill="none" stroke="#112b41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="876,496 876,520" fill="none" stroke="#112b41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="832" cy="508" r="3.8" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1034" cy="508" r="3.8" fill="#293b4a" stroke="none" stroke-width="1"/>
+<text x="948" y="502" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="400" fill="#112b41" text-anchor="middle">C1  0.1 µF</text>
+<polyline points="832,552 864,552" fill="none" stroke="#be2936" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="876,552 1034,552" fill="none" stroke="#293b4a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="864,540 864,564" fill="none" stroke="#112b41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="876,540 876,564" fill="none" stroke="#112b41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="832" cy="552" r="3.8" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1034" cy="552" r="3.8" fill="#293b4a" stroke="none" stroke-width="1"/>
+<text x="948" y="546" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="17" font-weight="400" fill="#112b41" text-anchor="middle">C2   10 µF</text>
+<polyline points="795,600 749,600 749,960 795,960" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="795,600 749,600 749,960 795,960" fill="none" stroke="#467313" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="795" cy="960" r="5" fill="#467313" stroke="none" stroke-width="1"/>
+<polyline points="795,756 774,756 774,1120 795,1120" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="795,756 774,756 774,1120 795,1120" fill="none" stroke="#975511" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="795" cy="1120" r="5" fill="#975511" stroke="none" stroke-width="1"/>
+<polyline points="795,678 722,678 722,1177 457,1177" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="795,678 722,678 722,1177 457,1177" fill="none" stroke="#27719d" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="457" cy="1177" r="5" fill="#27719d" stroke="none" stroke-width="1"/>
+<rect x="795" y="913" width="485" height="131" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="813" y="949" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#006b68" text-anchor="start">J5</text>
+<text x="868" y="949" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">MB1240   /   超音波</text>
+<text x="813" y="986" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">2 PW → D1     6 V+ → 3V3     7 GND</text>
+<text x="813" y="1017" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">4 RX 開放で連続測距    58 µs/cm</text>
+<rect x="795" y="1064" width="485" height="132" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="813" y="1100" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#006b68" text-anchor="start">J8</text>
+<text x="868" y="1100" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">SPK ドライバー入力</text>
+<text x="813" y="1137" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">D6 → PWM   2 kHz   /   GND 共通</text>
+<text x="813" y="1168" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">起動時ミュート付き外部回路から SPK へ</text>
+<text x="480" y="1170" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#27719d" text-anchor="start">SYNC   3.3 V</text>
+<rect x="1614" y="245" width="438" height="406" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="1632" y="281" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#a35114" text-anchor="start">U2</text>
+<text x="1687" y="281" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">秋月 AE-MICRO-SD-DIP</text>
+<text x="1632" y="318" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">microSD   /   400 kHz → 16 MHz</text>
+<text x="1632" y="349" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">4 VDD → 3V3      6 VSS → GND</text>
+<rect x="1614" y="693" width="438" height="318" rx="5" fill="#f6f9fb" stroke="#c6d5de" stroke-width="1.8"/>
+<text x="1632" y="729" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#a35114" text-anchor="start">J6</text>
+<text x="1687" y="729" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="23" font-weight="700" fill="#112b41" text-anchor="start">ICM-45688-P</text>
+<text x="1632" y="766" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18.5" font-weight="400" fill="#435f73" text-anchor="start">4 線 SPI  /  4 MHz   /   FIFO</text>
+<polyline points="1280,400 1614,400" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1280,400 1614,400" fill="none" stroke="#7c45b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1614" cy="400" r="5" fill="#7c45b8" stroke="none" stroke-width="1"/>
+<text x="1638" y="407" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#7c45b8" text-anchor="start">5    CLK</text>
+<polyline points="1360,400 1360,805 1614,805" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1360,400 1360,805 1614,805" fill="none" stroke="#7c45b8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1360" cy="400" r="6" fill="#7c45b8" stroke="none" stroke-width="1"/>
+<circle cx="1614" cy="805" r="5" fill="#7c45b8" stroke="none" stroke-width="1"/>
+<text x="1638" y="812" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#7c45b8" text-anchor="start">SCK</text>
+<polyline points="1280,453 1614,453" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1280,453 1614,453" fill="none" stroke="#a54588" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1614" cy="453" r="5" fill="#a54588" stroke="none" stroke-width="1"/>
+<text x="1638" y="460" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#a54588" text-anchor="start">7    DAT0   /   DO</text>
+<polyline points="1440,453 1440,849 1614,849" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1440,453 1440,849 1614,849" fill="none" stroke="#a54588" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1440" cy="453" r="6" fill="#a54588" stroke="none" stroke-width="1"/>
+<circle cx="1614" cy="849" r="5" fill="#a54588" stroke="none" stroke-width="1"/>
+<text x="1638" y="856" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#a54588" text-anchor="start">SDO</text>
+<polyline points="1280,506 1614,506" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1280,506 1614,506" fill="none" stroke="#b95c08" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1614" cy="506" r="5" fill="#b95c08" stroke="none" stroke-width="1"/>
+<text x="1638" y="513" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#b95c08" text-anchor="start">3    CMD    /   DI</text>
+<polyline points="1520,506 1520,893 1614,893" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1520,506 1520,893 1614,893" fill="none" stroke="#b95c08" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1520" cy="506" r="6" fill="#b95c08" stroke="none" stroke-width="1"/>
+<circle cx="1614" cy="893" r="5" fill="#b95c08" stroke="none" stroke-width="1"/>
+<text x="1638" y="900" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#b95c08" text-anchor="start">SDI</text>
+<polyline points="1280,559 1614,559" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1280,559 1614,559" fill="none" stroke="#64502b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1614" cy="559" r="5" fill="#64502b" stroke="none" stroke-width="1"/>
+<text x="1638" y="566" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#64502b" text-anchor="start">2    CD/DAT3     /   CS</text>
+<polyline points="1280,748 1320,748 1320,944 1614,944" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1280,748 1320,748 1320,944 1614,944" fill="none" stroke="#485ac6" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1614" cy="944" r="5" fill="#485ac6" stroke="none" stroke-width="1"/>
+<text x="1638" y="951" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#485ac6" text-anchor="start">CS</text>
+<text x="1637" y="603" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="400" fill="#112b41" text-anchor="start">8  DAT1・1  DAT2   各プルアップのみ</text>
+<text x="1637" y="632" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="400" fill="#435f73" text-anchor="start">9・10  検出スイッチは未配線</text>
+<text x="1637" y="987" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="18" font-weight="400" fill="#435f73" text-anchor="start">3V3 対応基板を想定  /  GND 共通</text>
+<text x="1363" y="1051" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#be2936" text-anchor="start">3V3</text>
+<polyline points="1363,1068 2030,1068" fill="none" stroke="#be2936" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1393,1068 1393,1135" fill="none" stroke="#79573c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1386" y="1079" width="14" height="39" rx="0" fill="#ffffff" stroke="#79573c" stroke-width="2"/>
+<circle cx="1393" cy="1068" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1393" cy="1135" r="5" fill="#79573c" stroke="none" stroke-width="1"/>
+<text x="1408" y="1104" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#79573c" text-anchor="start">R3</text>
+<text x="1393" y="1166" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#79573c" text-anchor="middle">DAT2</text>
+<polyline points="1510,1068 1510,1135" fill="none" stroke="#64502b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1503" y="1079" width="14" height="39" rx="0" fill="#ffffff" stroke="#64502b" stroke-width="2"/>
+<circle cx="1510" cy="1068" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1510" cy="1135" r="5" fill="#64502b" stroke="none" stroke-width="1"/>
+<text x="1525" y="1104" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#64502b" text-anchor="start">R4</text>
+<text x="1510" y="1166" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#64502b" text-anchor="middle">SD_CS</text>
+<polyline points="1627,1068 1627,1135" fill="none" stroke="#b95c08" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1620" y="1079" width="14" height="39" rx="0" fill="#ffffff" stroke="#b95c08" stroke-width="2"/>
+<circle cx="1627" cy="1068" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1627" cy="1135" r="5" fill="#b95c08" stroke="none" stroke-width="1"/>
+<text x="1642" y="1104" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#b95c08" text-anchor="start">R5</text>
+<text x="1627" y="1166" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#b95c08" text-anchor="middle">MOSI</text>
+<polyline points="1744,1068 1744,1135" fill="none" stroke="#a54588" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1737" y="1079" width="14" height="39" rx="0" fill="#ffffff" stroke="#a54588" stroke-width="2"/>
+<circle cx="1744" cy="1068" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1744" cy="1135" r="5" fill="#a54588" stroke="none" stroke-width="1"/>
+<text x="1759" y="1104" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#a54588" text-anchor="start">R6</text>
+<text x="1744" y="1166" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#a54588" text-anchor="middle">MISO</text>
+<polyline points="1861,1068 1861,1135" fill="none" stroke="#79573c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1854" y="1079" width="14" height="39" rx="0" fill="#ffffff" stroke="#79573c" stroke-width="2"/>
+<circle cx="1861" cy="1068" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1861" cy="1135" r="5" fill="#79573c" stroke="none" stroke-width="1"/>
+<text x="1876" y="1104" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#79573c" text-anchor="start">R7</text>
+<text x="1861" y="1166" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#79573c" text-anchor="middle">DAT1</text>
+<polyline points="1978,1068 1978,1135" fill="none" stroke="#485ac6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1971" y="1079" width="14" height="39" rx="0" fill="#ffffff" stroke="#485ac6" stroke-width="2"/>
+<circle cx="1978" cy="1068" r="5" fill="#be2936" stroke="none" stroke-width="1"/>
+<circle cx="1978" cy="1135" r="5" fill="#485ac6" stroke="none" stroke-width="1"/>
+<text x="1993" y="1104" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#485ac6" text-anchor="start">R8</text>
+<text x="1978" y="1166" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#485ac6" text-anchor="middle">IMU_CS</text>
+<text x="1698" y="1200" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="700" fill="#435f73" text-anchor="middle">R3〜R7   各 10 kΩ      /      R8   10 kΩ（仮）</text>
+<rect x="49" y="1235" width="2003" height="136" rx="0" fill="#f0f5f8" stroke="none" stroke-width="1"/>
+<text x="73" y="1273" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#006b68" text-anchor="start">電源と信号</text>
+<text x="73" y="1312" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="400" fill="#112b41" text-anchor="start">各モジュールは 3V3・GND を共通化。5 V 信号は不可。</text>
+<text x="73" y="1346" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="400" fill="#112b41" text-anchor="start">3V3 の供給余力と実装済み抵抗を通電前に確認する。</text>
+<text x="741" y="1273" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#006b68" text-anchor="start">I²C プルアップ</text>
+<text x="741" y="1312" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="400" fill="#112b41" text-anchor="start">R1・R2 は各 2.2 kΩ を仮定。内蔵抵抗を含めて選ぶ。</text>
+<text x="741" y="1346" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="400" fill="#112b41" text-anchor="start">同期元 MCU は別給電とし、GND を共通にする。</text>
+<text x="1409" y="1273" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="22" font-weight="700" fill="#006b68" text-anchor="start">SPI と起動端子</text>
+<text x="1409" y="1312" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="400" fill="#112b41" text-anchor="start">SD の CMD と DAT0〜3 に各 10 kΩ。両 CS は起動時 High。</text>
+<text x="1409" y="1346" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="400" fill="#112b41" text-anchor="start">SCK は D2、MISO は D3。D9 は外部に接続しない。</text>
+<polyline points="48,1398 2052,1398" fill="none" stroke="#112b41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="1441" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="19" font-weight="700" fill="#435f73" text-anchor="start">同じ信号名は同一ネット。分岐の丸印は接続点、丸印のない交差は非接続。センサーの型番横の J 番号は外付け用端子。</text>
+<text x="2050" y="1441" font-family="Meiryo, Yu Gothic, Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700" fill="#a35114" text-anchor="end">試作案  |  実装・通電未検証</text>
+</svg>
